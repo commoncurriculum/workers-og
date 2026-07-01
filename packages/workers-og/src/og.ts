@@ -13,11 +13,9 @@ import resvgWasm from "../vendors/resvg.wasm";
 
 const initResvgWasm = async () => {
   try {
-    console.log("init RESVG");
     await initWasm(resvgWasm as WebAssembly.Module);
-    console.log("init RESVG");
   } catch (err) {
-    console.log(err);
+    // initWasm is once-per-isolate; every render after the first lands here.
     if (err instanceof Error && err.message.includes("Already initialized")) {
       return;
     }
